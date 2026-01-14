@@ -18,7 +18,12 @@ from matplotlib.figure import Figure
 from xas.xasproject import XASDataSet
 from isstools.elements.figure_update import update_figure
 from isstools.dialogs.BasicDialogs import message_box
-from xas.file_io import load_binned_df_from_file, load_binned_df_and_extended_data_from_file
+# Use Tiled I/O instead of file I/O
+try:
+    from xview.tiled_file_io import load_binned_df_from_file, load_binned_df_and_extended_data_from_file
+except ImportError:
+    # Fallback to original file I/O if tiled not available
+    from xas.file_io import load_binned_df_from_file, load_binned_df_and_extended_data_from_file
 import copy
 from xview.dialogs.FileMetadataDialog import FileMetadataDialog
 

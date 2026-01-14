@@ -17,7 +17,11 @@ from matplotlib.figure import Figure
 from xas.xasproject import XASDataSet
 from isstools.elements.figure_update import update_figure
 from isstools.dialogs.BasicDialogs import message_box
-from xas.file_io import load_binned_df_from_file
+# Use Tiled I/O instead of file I/O
+try:
+    from xview.tiled_file_io import load_binned_df_from_file
+except ImportError:
+    from xas.file_io import load_binned_df_from_file
 
 from xas.spectrometer import parse_rixs_scan, parse_rixslog_scan
 import h5py
